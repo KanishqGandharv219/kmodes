@@ -2,7 +2,7 @@ name: CI
 
 on:
   push:
-    branches: [ codex/ci-209-211-213 ]
+    branches: [ codex/ci-206-209-211-213 ]
 
 permissions:
   contents: read
