@@ -32,5 +32,8 @@ jobs:
             "python:${{ matrix.python }}" sh -ec '
               python -m pip install --upgrade pip
               python -m pip install --only-binary=numpy,scipy,scikit-learn,pandas ".[dev]"
+              if [ "$(python -c "import sys; print(sys.version_info.minor)")" = 8 ]; then
+                python -c "from sklearn.cluster import KMeans; from sklearn.utils.estimator_checks import check_estimators_pickle; from threadpoolctl import threadpool_info; print(threadpool_info(), flush=True); check_estimators_pickle(\"KMeans\", KMeans(n_init=1), readonly_memmap=True)" || echo "KMeans control failed"
+              fi
               python -m pytest -v --cov=kmodes --cov-report=term --cov-report=xml
             '
