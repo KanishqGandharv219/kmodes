@@ -88,10 +88,6 @@ def _estimator_check_cases():
             if name == 'kprototypes' and check_name.startswith('check_sample_weights_'):
                 marks.append(pytest.mark.skip(
                     reason='Generic check cannot supply categorical columns to fit.'))
-            elif check_name == 'check_sample_weights_invariance' and kind == 'zeros':
-                marks.append(pytest.mark.xfail(
-                    raises=AssertionError, strict=True,
-                    reason='Zero-weight rows can affect KModes initialization.'))
 
             case_id = f'{name}-{check_name}'
             if kind is not None:
